@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4d7ad"><title>Galaxy Recipe Book</title>
+<style>
+:root{--paper:#fff7e9;--ink:#49382d;--muted:#8b7663;--accent:#d88952;--line:#ead8bd;--shadow:0 12px 32px #6d4b2414}
+*{box-sizing:border-box}body{margin:0;background:#f4d7ad;color:var(--ink);font-family:ui-rounded,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+header{max-width:1100px;margin:auto;padding:34px 24px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:54px;height:54px;border-radius:18px;background:#fff3df;display:grid;place-items:center;font-size:30px;box-shadow:var(--shadow)}
+h1{font-size:clamp(25px,4vw,38px);margin:0;letter-spacing:-1.5px}.sub{margin:5px 0 0;color:#876b54;font-size:13px}
+main{max-width:1100px;margin:auto;padding:0 24px 60px}
+.toolbar{background:var(--paper);border:1px solid #eddbbf;border-radius:22px;padding:15px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;gap:12px}
+.search{display:flex;align-items:center;gap:10px;background:white;border:1px solid var(--line);border-radius:14px;padding:0 14px}.search span{font-size:19px}.search input{width:100%;border:0;outline:0;padding:14px 0;font-size:15px;background:transparent;color:var(--ink)}
+.tabs{display:flex;gap:7px;align-items:center}.tab{border:1px solid var(--line);background:#fffaf2;color:#765c45;padding:10px 15px;border-radius:12px;cursor:pointer;font-weight:700}.tab.active{background:#684b38;color:white;border-color:#684b38}
+.meta{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 13px;color:#80684f;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:15px}
+.card{background:var(--paper);border:1px solid #eddbbf;border-radius:20px;padding:18px;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #6d4b2420}
+.cardtop{display:flex;align-items:center;justify-content:space-between;gap:10px}.food{font-size:32px}.tag{font-size:11px;font-weight:800;background:#f4e5cf;color:#886648;border-radius:30px;padding:6px 9px}.card h2{font-size:19px;margin:12px 0 5px}.count{color:var(--muted);font-size:12px}.preview{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-direction:column;gap:7px}.ingredient{display:flex;align-items:center;gap:9px;font-size:13px}.ingredient .num{margin-left:auto;color:#94785d;font-size:12px;white-space:nowrap}.mini{font-size:17px;width:23px;text-align:center}
+.detail{display:none;background:var(--paper);border:1px solid #eddbbf;border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-top:18px}.detail.show{display:block}.detailhead{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding-bottom:15px}.detailhead .food{font-size:42px}.detail h2{margin:0;font-size:24px}.detail small{color:var(--muted)}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:17px}.step{display:flex;align-items:center;gap:10px;background:#fffaf2;border:1px solid var(--line);padding:11px 12px;border-radius:13px}.stepnum{width:25px;height:25px;display:grid;place-items:center;background:#f1dfc6;border-radius:8px;font-size:12px;font-weight:800}.step .qty{margin-left:auto;color:#94785d;font-size:12px}.close{margin-left:auto;border:0;background:#f1dfc6;border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.empty{grid-column:1/-1;text-align:center;padding:50px 15px;background:#fff7e9;border-radius:18px;color:var(--muted)}
+footer{text-align:center;color:#927b63;font-size:12px;padding:35px 0 0}footer a{color:#76553c}
+@media(max-width:620px){header{padding:25px 16px 16px}main{padding:0 16px 40px}.toolbar{grid-template-columns:1fr}.tabs{display:grid;grid-template-columns:repeat(3,1fr)}.tab{padding:10px 5px}.grid{grid-template-columns:1fr}.meta{margin-top:18px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">🍔</div><div><h1>Galaxy Recipe Book</h1><p class="sub">은하계 버거 & 샌드위치 레시피 도감</p></div></div><div style="font-size:12px;color:#876b54">RECIPE ARCHIVE ✦</div></header>
+<main>
+<section class="toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="버거 또는 샌드위치 이름 검색..." autocomplete="off"></label><nav class="tabs" aria-label="카테고리"><button class="tab active" data-filter="all">전체</button><button class="tab" data-filter="burger">버거</button><button class="tab" data-filter="sandwich">샌드위치</button></nav></section>
+<div class="meta"><span id="resultLabel">레시피를 불러오는 중...</span><span>재료 순서 = 위에서 아래로</span></div>
+<section class="grid" id="grid"></section>
+<section class="detail" id="detail" aria-live="polite"></section>
+<footer>Recipe data translated from <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3343760929" target="_blank" rel="noreferrer">Galaxy Burger Recipe Guide</a> by KUORVIDUS.<br>게임 내 표기와 차이가 있다면 제보를 통해 수정할 수 있어요.</footer>
+</main>
+<script>
+const I=(name,qty=1,state='')=>({name,qty,state});
+const recipes=[
+{n:'버거',c:'burger',g:'Mercury',a:[I('상단 번',1,'상태 무관'),I('케첩'),I('패티',1,'미디엄'),I('하단 번',1,'상태 무관')]},
+{n:'치즈버거',c:'burger',g:'Mercury',a:[I('상단 번',1,'상태 무관'),I('케첩'),I('치즈',1,'그릴에 구움'),I('패티',1,'미디엄'),I('하단 번',1,'상태 무관')]},
+{n:'수성 버거',c:'burger',g:'Mercury',a:[I('상단 번',1,'토스트됨'),I('케첩'),I('피클',2,'상태 무관'),I('양파',2,'그릴에 구움'),I('토마토',2,'상태 무관'),I('치즈',1,'그릴에 구움'),I('패티',1,'미디엄'),I('마요네즈'),I('하단 번',1,'토스트됨')]},
+{n:'코스믹 버거',c:'burger',g:'Venus',a:[I('상단 번',1,'토스트됨'),I('마요네즈'),I('치즈',1,'그릴에 구움'),I('패티',1,'미디엄'),I('적양파',2,'익히지 않음')]},
+{n:'코스믹 더블 버거',c:'burger',g:'Venus',a:[I('상단 번',1,'토스트됨'),I('마요네즈'),I('패티',1,'미디엄'),I('치즈',1,'그릴에 구움'),I('패티',1,'미디엄'),I('적양파',2,'익히지 않음'),I('하단 번',1,'토스트됨')]},
+{n:'갤럭시 버거',c:'burger',g:'Venus',a:[I('상단 번',1,'토스트됨'),I('오이',1,'익히지 않음'),I('토마토',1,'익히지 않음'),I('양파',2,'익히지 않음'),I('머스터드'),I('패티',1,'미디엄'),I('양상추',2,'익히지 않음'),I('하단 번',1,'토스트됨')]},
+{n:'빅 갤럭시 버거',c:'burger',g:'Venus',a:[I('상단 번',1,'토스트됨'),I('오이',1,'익히지 않음'),I('토마토',1,'익히지 않음'),I('양파',2,'익히지 않음'),I('머스터드'),I('패티',1,'미디엄'),I('치즈',1,'그릴에 구움'),I('패티',1,'미디엄'),I('양상추',2,'익히지 않음'),I('하단 번',1,'토스트됨')]},
+{n:'거대 갤럭시 버거',c:'burger',g:'Venus',a:[I('상단 번',1,'토스트됨'),I('오이',1,'익히지 않음'),I('토마토',1,'익히지 않음'),I('양파',2,'익히지 않음'),I('머스터드'),I('패티',1,'미디엄'),I('치즈',1,'그릴에 구움'),I('패티',1,'미디엄'),I('치즈',1,'그릴에 구움'),I('패티',1,'미디엄'),I('양상추',2,'익히지 않음'),I('하단 번',1,'토스트됨')]},
+{n:'노란 별 버거',c:'burger',g:'Mars',a:[I('상단 번',1,'토스트됨'),I('토마토',2,'익히지 않음'),I('계란',1,'그릴에 구움'),I('베이컨',2,'그릴에 구움'),I('치즈',1,'그릴에 구움'),I('하단 번',1,'토스트됨')]},
+{n:'비건 갤럭시 버거',c:'burger',g:'Mars',a:[I('상단 번',1,'토스트됨'),I('오이',1,'익히지 않음'),I('토마토',1,'익히지 않음'),I('양파',2,'익히지 않음'),I('머스터드'),I('버섯',5,'그릴에 구움'),I('해시 브라운',1,'그릴에 구움'),I('양상추',2,'익히지 않음'),I('하단 번',1,'토스트됨')]},
+{n:'목성 버거',c:'burger',g:'Jupiter',a:[I('상단 번',1,'토스트됨'),I('피클',2,'익히지 않음'),I('양파',2,'그릴에 구움'),I('버섯',2,'그릴에 구움'),I('베이컨',2,'그릴에 구움'),I('머스터드'),I('치즈',1,'그릴에 구움'),I('패티',1,'미디엄'),I('하단 번',1,'토스트됨')]},
+{n:'달 버거',c:'burger',g:'Earth',a:[I('상단 번',1,'익히지 않음'),I('피클',1,'상태 무관'),I('계란',1,'그릴에 구움'),I('패티',1,'미디엄'),I('양파',2,'그릴에 구움'),I('버섯',4,'그릴에 구움'),I('마요네즈'),I('하단 번',1,'익히지 않음')]},
+{n:'치킨 버거',c:'burger',g:'Neptune',a:[I('상단 번',1,'상태 무관'),I('양상추',2,'상태 무관'),I('적양파',2,'상태 무관'),I('마요네즈'),I('치킨 패티',1,'그릴에 구움'),I('하단 번',1,'상태 무관')]},
+{n:'성간 샌드위치',c:'sandwich',g:'Alpha',a:[I('토스트',1,'토스트됨'),I('토마토',1,'상태 무관'),I('계란',1,'그릴에 구움'),I('양상추',2,'상태 무관'),I('머스터드'),I('토스트',1,'토스트됨')]},
+{n:'빅 성간 샌드위치',c:'sandwich',g:'Alpha',a:[I('토스트',1,'토스트됨'),I('토마토',2,'상태 무관'),I('베이컨',2,'그릴에 구움'),I('토스트',1,'토스트됨'),I('계란',1,'그릴에 구움'),I('양상추',2,'상태 무관'),I('머스터드'),I('토스트',1,'토스트됨')]},
+{n:'갤럭시 샌드위치',c:'sandwich',g:'Alpha',a:[I('토스트',1,'토스트됨'),I('양상추',2,'상태 무관'),I('오이',1,'상태 무관'),I('토마토',1,'상태 무관'),I('베이컨',2,'그릴에 구움'),I('머스터드'),I('치즈',1,'그릴에 구움'),I('토스트',1,'토스트됨')]},
+{n:'빅 갤럭시 샌드위치',c:'sandwich',g:'Alpha',a:[I('토스트',1,'토스트됨'),I('양상추',2,'상태 무관'),I('오이',1,'상태 무관'),I('토마토',1,'상태 무관'),I('베이컨',2,'그릴에 구움'),I('치즈',1,'그릴에 구움'),I('토스트',1,'토스트됨'),I('베이컨',2,'그릴에 구움'),I('머스터드'),I('치즈',1,'그릴에 구움'),I('양상추',2,'상태 무관'),I('토스트',1,'토스트됨')]},
+{n:'알파 샌드위치',c:'sandwich',g:'Alpha',a:[I('토스트',1,'토스트됨'),I('피클',2,'상태 무관'),I('양파',2,'그릴에 구움'),I('베이컨',2,'그릴에 구움'),I('계란',1,'그릴에 구움'),I('마요네즈'),I('머스터드'),I('치즈',1,'그릴에 구움'),I('토스트',1,'토스트됨')]},
+{n:'베타 샌드위치',c:'sandwich',g:'Beta',a:[I('토스트',1,'토스트됨'),I('빨간 피망',3,'그릴에 구움'),I('양상추',2,'상태 무관'),I('아보카도',2,'익히지 않음'),I('계란',1,'그릴에 구움'),I('시금치',2,'상태 무관'),I('토스트',1,'토스트됨')]}
+];
+const icons={'상단 번':'🍞','하단 번':'🍞','토스트':'🍞','토마토':'🍅','계란':'🍳','베이컨':'🥓','치즈':'🧀','패티':'🥩','치킨 패티':'🍗','오이':'🥒','양파':'🧅','적양파':'🧅','양상추':'🥬','머스터드':'🟡','케첩':'🍅','마요네즈':'🥣','피클':'🥒','버섯':'🍄','해시 브라운':'🥔','빨간 피망':'🫑','아보카도':'🥑','시금치':'🥬'};
+let filter='all';const $=s=>document.querySelector(s);
+function draw(){const q=$('#search').value.trim().toLowerCase();const list=recipes.filter(r=>(filter==='all'||r.c===filter)&&(!q||r.n.toLowerCase().includes(q)||r.a.some(x=>x.name.toLowerCase().includes(q))));$('#resultLabel').textContent='레시피 '+list.length+'개';$('#grid').innerHTML=list.length?list.map((r,i)=>'<article class="card" data-index="'+recipes.indexOf(r)+'"><div class="cardtop"><span class="food">'+(r.c==='burger'?'🍔':'🥪')+'</span><span class="tag">'+(r.c==='burger'?'BURGER':'SANDWICH')+'</span></div><h2>'+r.n+'</h2><div class="count">'+r.a.length+'단계 · '+r.g+'</div><div class="preview">'+r.a.slice(0,4).map(x=>'<div class="ingredient"><span class="mini">'+(icons[x.name]||'🍽️')+'</span><span>'+x.name+'</span><span class="num">× '+x.qty+'</span></div>').join('')+(r.a.length>4?'<div class="count">외 '+(r.a.length-4)+'개 재료 더 보기</div>':'')+'</div></article>').join(''):'<div class="empty">검색 결과가 없어. 다른 이름으로 찾아봐!</div>';document.querySelectorAll('.card').forEach(el=>el.addEventListener('click',()=>show(+el.dataset.index)));}
+function show(i){const r=recipes[i];$('#detail').classList.add('show');$('#detail').innerHTML='<div class="detailhead"><span class="food">'+(r.c==='burger'?'🍔':'🥪')+'</span><div><h2>'+r.n+'</h2><small>'+(r.c==='burger'?'버거':'샌드위치')+' · '+r.g+'</small></div><button class="close" id="close">닫기 ✕</button></div><div class="steps">'+r.a.map((x,j)=>'<div class="step"><span class="stepnum">'+(j+1)+'</span><span style="font-size:19px">'+(icons[x.name]||'🍽️')+'</span><span>'+x.name+(x.state?' <small style="color:#94785d">('+x.state+')</small>':'')+'</span><span class="qty">× '+x.qty+'</span></div>').join('')+'</div>';$('#close').onclick=()=>$('#detail').classList.remove('show');$('#detail').scrollIntoView({behavior:'smooth',block:'nearest'});}
+$('#search').addEventListener('input',draw);document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));draw();}));draw();
+</script></body></html>
