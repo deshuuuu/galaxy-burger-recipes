@@ -77,7 +77,31 @@ let recipes=[
 {n:"해왕성 버거",c:"burger",a:[I("상단 번",1,"토스트됨"),I("할라피뇨",2,""),I("고추",2,""),I("피클",2,""),I("머스터드",1,""),I("치킨 패티",1,"그릴에 구움"),I("시금치",1,""),I("양상추",1,""),I("마요네즈",1,""),I("하단 번",1,"토스트됨")]},
 {n:"화성 버거",c:"burger",a:[I("상단 번",1,"토스트됨"),I("적양파",3,"그릴에 구움"),I("토마토",2,""),I("케첩",1,""),I("해시브라운",1,"그릴에 구움"),I("패티",1,"웰던"),I("하단 번",1,"토스트됨")]},
 {n:"은하수 버거",c:"burger",a:[I("라이스 번",1,"그릴에 굽지 않음"),I("피클",2,""),I("양상추",2,""),I("적양파",2,"그릴에 구움"),I("머스터드",1,""),I("치킨 패티",1,"그릴에 구움"),I("치즈",1,"그릴에 구움"),I("라이스 번",1,"그릴에 굽지 않음")]},
-{n:"특이점 버거",c:"burger",a:[I("라이스 번",1,"그릴에 구움"),I("할라피뇨",2,""),I("고추",2,""),I("적양파",1,"그릴에 구움"),I("양파",1,"그릴에 구움"),I("가지",1,"그릴에 구움"),I("치킨 패티",1,"그릴에 구움"),I("치즈",1,"그릴에 구움"),I("패티",1,"미디엄"),I("시금치",1,""),I("양상추",1,""),I("머스터드",1,""),I("라이스 번",1,"그릴에 구움")]}
+{n:"특이점 버거",c:"burger",a:[I("라이스 번",1,"그릴에 구움"),I("할라피뇨",2,""),I("고추",2,""),I("적양파",1,"그릴에 구움"),I("양파",1,"그릴에 구움"),I("가지",1,"그릴에 구움"),I("치킨 패티",1,"그릴에 구움"),I("치즈",1,"그릴에 구움"),I("패티",1,"미디엄"),I("시금치",1,""),I("양상추",1,""),I("머스터드",1,""),I("라이스 번",1,"그릴에 구움")]},
+{n:"천왕성 버거",c:"burger",a:[]},
+{n:"빅 에일리언 샌드위치",c:"sandwich",a:[]},
+{n:"슈가 갤럭시 샌드위치",c:"sandwich",a:[]},
+{n:"슈가 더블 갤럭시 샌드위치",c:"sandwich",a:[]},
+{n:"라이스 버거",c:"burger",a:[]},
+{n:"라이스 치즈 버거",c:"burger",a:[]},
+{n:"치킨 라이스",c:"burger",a:[]},
+{n:"갤럭시 라이스 버거",c:"burger",a:[]},
+{n:"더블 라이스 갤럭시 버거",c:"burger",a:[]},
+{n:"라이스 별 버거",c:"burger",a:[]},
+{n:"라이스 플래닛 버거",c:"burger",a:[]},
+{n:"가스 자이언트 버거",c:"burger",a:[]},
+{n:"오비탈 서브마린 샌드위치",c:"sandwich",a:[]},
+{n:"원형 궤도 서브마린 샌드위치",c:"sandwich",a:[]},
+{n:"아궤도 서브마린 샌드위치",c:"sandwich",a:[]},
+{n:"갤럭시 서브마린 샌드위치",c:"sandwich",a:[]},
+{n:"파인애플 갤럭시 서브마린 샌드위치",c:"sandwich",a:[]},
+{n:"더블 갤럭시 서브마린 샌드위치",c:"sandwich",a:[]},
+{n:"비건 갤럭시 서브마린 샌드위치",c:"sandwich",a:[]},
+{n:"옐로우 스타 서브마린 샌드위치",c:"sandwich",a:[]},
+{n:"레드스타 서브마린 샌드위치",c:"sandwich",a:[]},
+{n:"노랑·빨강 별의 서브마린 샌드위치",c:"sandwich",a:[]},
+{n:"달콤한 성운 서브마린 샌드위치",c:"sandwich",a:[]},
+{n:"파인애플 성운의 서브마린 샌드위치",c:"sandwich",a:[]}
 ];
 const SUPABASE_URL='https://roiipugauroqrrrfiwdf.supabase.co';
 const SUPABASE_KEY='sb_publishable_BqRKTQ8vttr82JSM78hNNA_ozKGcExA';
@@ -108,7 +132,7 @@ async function persistRecipes(){
 const icons={'상단 번':'🍞','하단 번':'🍞','토스트':'🍞','토마토':'🍅','계란':'🍳','베이컨':'🥓','치즈':'🧀','패티':'🥩','치킨 패티':'🍗','오이':'🥒','양파':'🧅','적양파':'🧅','양상추':'🥬','머스터드':'🟡','케첩':'🍅','마요네즈':'🥣','피클':'🥒','버섯':'🍄','해시 브라운':'🥔','빨간 피망':'🫑','아보카도':'🥑','시금치':'🥬','살라미':'🥩','생선 패티':'🐟','할라피뇨':'🌶️','고추':'🌶️','라이스 번':'🍚','가지':'🍆'};
 let filter='all';const $=s=>document.querySelector(s);
 function draw(){const q=$('#search').value.trim().toLowerCase();const list=recipes.filter(r=>(filter==='all'||r.c===filter)&&(!q||r.n.toLowerCase().includes(q)||r.a.some(x=>x.name.toLowerCase().includes(q))));$('#resultLabel').textContent='레시피 '+list.length+'개';$('#grid').classList.remove('expanded');$('#grid').innerHTML=list.length?list.map(r=>'<article class="card" data-index="'+recipes.indexOf(r)+'"><div class="card-summary"><span class="food">'+(r.c==='burger'?'🍔':'🥪')+'</span><div><h2>'+r.n+'</h2></div><span class="tag">'+(r.c==='burger'?'BURGER':'SANDWICH')+'</span></div></article>').join(''):'<div class="empty">검색 결과가 없어. 다른 이름으로 찾아봐!</div>';document.querySelectorAll('.card').forEach(el=>el.addEventListener('click',()=>{const i=+el.dataset.index;if(el.classList.contains('selected')){const detail=el.querySelector('.detail');if(detail)detail.remove();el.classList.remove('selected');$('#grid').classList.remove('expanded');}else{show(i);}}));}
-function show(i){const r=recipes[i];const card=document.querySelector('.card[data-index="'+i+'"]');if(!card)return;document.querySelectorAll('.card').forEach(x=>x.classList.remove('selected'));card.classList.add('selected');$('#grid').classList.add('expanded');let detail=card.querySelector('.detail');if(!detail){detail=document.createElement('section');detail.className='detail show';card.appendChild(detail);}detail.innerHTML='<div class="detailhead"><span class="food">'+(r.c==='burger'?'🍔':'🥪')+'</span><div><h2>'+r.n+'</h2><small>'+(r.c==='burger'?'버거':'샌드위치')+'</small></div><button class="adminbtn" id="editRecipe" style="display:none">재료 수정</button><button class="close" id="close">닫기 ✕</button></div><div class="recipe-layout"><div class="steps">'+r.a.map((x,j)=>'<div class="step"><span class="stepnum">'+(j+1)+'</span><span style="font-size:20px">'+(icons[x.name]||'🍽️')+'</span><span>'+x.name+(x.state?' <small style="color:#94785d">('+x.state+')</small>':'')+'</span><span class="qty">× '+x.qty+'</span></div>').join('')+'</div><aside class="recipe-photo" aria-label="완성 음식 이미지"><span class="food-hero">'+(r.c==='burger'?'🍔':'🥪')+'</span><span class="photo-caption">완성 이미지 영역 · '+r.n+'</span></aside></div>';$('#close').onclick=(event)=>{event.stopPropagation();detail.remove();card.classList.remove('selected');$('#grid').classList.remove('expanded');};const editButton=$('#editRecipe');editButton.style.display=adminMode?'inline-block':'none';editButton.onclick=async()=>{const raw=prompt('재료를 한 줄에 하나씩 입력해줘. 형식: 재료명 | 개수 | 상태',r.a.map(x=>[x.name,x.qty,x.state||''].join(' | ')).join('\\n'));if(raw===null)return;const next=raw.split(/\\r?\\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const p=line.split('|').map(v=>v.trim());return {name:p[0],qty:Math.max(1,parseInt(p[1],10)||1),state:p[2]||''};});if(!next.length){alert('재료를 한 개 이상 입력해줘.');return;}r.a=next;window.currentEditingRecipeId=r.id||null;try{await persistRecipes();show(i);alert('Supabase 서버에 저장했어.');}catch(e){alert('저장 실패: '+e.message);}};}
+function show(i){const r=recipes[i];const card=document.querySelector('.card[data-index="'+i+'"]');if(!card)return;document.querySelectorAll('.card').forEach(x=>x.classList.remove('selected'));card.classList.add('selected');$('#grid').classList.add('expanded');let detail=card.querySelector('.detail');if(!detail){detail=document.createElement('section');detail.className='detail show';card.appendChild(detail);}detail.innerHTML='<div class="detailhead"><span class="food">'+(r.c==='burger'?'🍔':'🥪')+'</span><div><h2>'+r.n+'</h2><small>'+(r.c==='burger'?'버거':'샌드위치')+'</small></div><button class="adminbtn" id="editRecipe" style="display:none">재료 수정</button><button class="close" id="close">닫기 ✕</button></div><div class="recipe-layout"><div class="steps">'+(r.a.length?r.a.map((x,j)=>'<div class="step"><span class="stepnum">'+(j+1)+'</span><span style="font-size:20px">'+(icons[x.name]||'🍽️')+'</span><span>'+x.name+(x.state?' <small style="color:#94785d">('+x.state+')</small>':'')+'</span><span class="qty">× '+x.qty+'</span></div>').join(''):'<div class="empty">아직 등록된 재료가 없어.</div>')+'</div><aside class="recipe-photo" aria-label="완성 음식 이미지"><span class="food-hero">'+(r.c==='burger'?'🍔':'🥪')+'</span><span class="photo-caption">완성 이미지 영역 · '+r.n+'</span></aside></div>';$('#close').onclick=(event)=>{event.stopPropagation();detail.remove();card.classList.remove('selected');$('#grid').classList.remove('expanded');};const editButton=$('#editRecipe');editButton.style.display=adminMode?'inline-block':'none';editButton.onclick=async()=>{const raw=prompt('재료를 한 줄에 하나씩 입력해줘. 형식: 재료명 | 개수 | 상태',r.a.map(x=>[x.name,x.qty,x.state||''].join(' | ')).join('\\n'));if(raw===null)return;const next=raw.split(/\\r?\\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const p=line.split('|').map(v=>v.trim());return {name:p[0],qty:Math.max(1,parseInt(p[1],10)||1),state:p[2]||''};});if(!next.length){alert('재료를 한 개 이상 입력해줘.');return;}r.a=next;window.currentEditingRecipeId=r.id||null;try{await persistRecipes();show(i);alert('Supabase 서버에 저장했어.');}catch(e){alert('저장 실패: '+e.message);}};}
 async function refreshAuth(){
   const {data:{session}}=await db.auth.getSession();
   adminMode=!!session;
